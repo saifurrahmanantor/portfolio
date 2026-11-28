@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Md. Saifur Rahman Antor – Applied Mathematics, Data & Science Writing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f2f5f8; --surface:#ffffff; --ink:#122033; --muted:#55657a; --line:#d5dde7; --accent:#0b6e75; --accent-soft:#dff0f1; --curve:#0b6e75;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif; --body:'Public Sans','Segoe UI',system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0f1a24; --surface:#16232f; --ink:#e8eef5; --muted:#9db0c3; --line:#28394a; --accent:#5cc7cf; --accent-soft:#16363b; --curve:#5cc7cf; color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0f1a24; --surface:#16232f; --ink:#e8eef5; --muted:#9db0c3; --line:#28394a; --accent:#5cc7cf; --accent-soft:#16363b; --curve:#5cc7cf; color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
+.brand{font:700 1.05rem var(--display);color:var(--ink);text-decoration:none}
+.nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;overflow-x:auto}
+.nav li a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;white-space:nowrap}
+.nav li a:hover{color:var(--ink)}
+.hero{padding:64px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font:800 clamp(2.4rem,6vw,4.2rem)/1.02 var(--display);letter-spacing:-.03em;margin:0 0 18px}
+.lead{font-size:1.12rem;max-width:44ch;color:var(--muted);margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1.5px solid var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.plot{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px}
+.plot svg{display:block;width:100%;height:auto}
+.plot figcaption{font-size:.85rem;color:var(--muted);padding:6px 4px 2px}
+.grid line{stroke:var(--line);stroke-width:1}
+.axis{stroke:var(--muted);stroke-width:1.2}
+#curve{fill:none;stroke:var(--curve);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .3s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:700 1.8rem/1.2 var(--display);letter-spacing:-.02em;margin:0 0 28px}
+h3{font:700 1.2rem/1.3 var(--display);margin:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about p{margin:0 0 14px;max-width:62ch}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.facts li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.facts b{font-weight:600;color:var(--muted);font-size:.9rem}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.card p{margin:0}
+.result{background:var(--accent-soft);border-radius:8px;padding:12px 14px;font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags li{font-size:.82rem;padding:3px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.date{color:var(--muted);font-size:.9rem}
+.timeline{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px solid var(--line);display:grid;gap:34px}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-34px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.timeline .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:6px}
+.timeline ul{margin:8px 0 0;padding-left:18px;max-width:72ch}
+.timeline ul li{padding:0;margin-bottom:4px}
+.timeline ul li::before{display:none}
+.contact p{max-width:52ch;margin:0 0 20px}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+@media (max-width:760px){
+  .hero,.about,.projects{grid-template-columns:1fr}
+  .hero{padding-top:40px}
+  .facts li{grid-template-columns:90px 1fr}
+}
+@media (prefers-reduced-motion:reduce){#curve{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--accent);z-index:20}
+.nav li a{padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav li a.on{color:var(--accent);border-bottom-color:var(--accent)}
+#theme{background:var(--surface);border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;flex:none;transition:transform .2s}
+#theme:hover{transform:rotate(180deg)}
+.role{font:600 1.25rem var(--display);color:var(--accent);min-height:1.9rem;margin:0 0 14px}
+.role::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}
+.rv.in{opacity:1;transform:none}
+.card{transition:transform .25s,border-color .25s,box-shadow .25s,opacity .65s}
+.card.rv.in:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 18%,transparent)}
+.tags li{transition:background .2s,color .2s,transform .2s,border-color .2s;cursor:default}
+.tags li:hover{background:var(--accent);color:var(--bg);border-color:var(--accent);transform:translateY(-2px)}
+.btn{transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-3px)}
+.plot{cursor:crosshair;touch-action:pan-y}
+.plot figcaption{line-height:1.5}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.role::after{animation:none}}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:5px 14px;border-radius:99px;margin-bottom:18px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px transparent;opacity:.6}0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.stats div{padding:24px 22px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font:800 2.3rem/1.1 var(--display);color:var(--accent);letter-spacing:-.02em}
+.stats span{color:var(--muted);font-size:.88rem;line-height:1.4;display:block;margin-top:4px}
+.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.mini h3{font-size:1.02rem;margin-bottom:6px}.mini p{margin:0;color:var(--muted);font-size:.93rem}
+details{margin:2px 0}
+summary{cursor:pointer;font-weight:600;color:var(--accent);padding:4px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +"}details[open] summary::after{content:" −"}
+details ul{margin:10px 0;padding-left:20px}details li{margin-bottom:5px}
+.timeline .tags{margin-top:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:99px;font:500 .9rem var(--body);cursor:pointer;transition:background .2s,color .2s}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.sp{display:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px}
+.sp.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.sp p{color:var(--muted);margin:0 0 14px;max-width:70ch}.sp .tags{margin:0}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ct{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start;transition:border-color .2s,transform .2s}
+.ct:hover{border-color:var(--accent);transform:translateY(-3px)}
+.ct b{font-weight:600;display:block;line-height:1.4}.ct span{color:var(--muted);font-size:.86rem}
+.ct time{font-size:.82rem;color:var(--accent);font-weight:600;white-space:nowrap}
+.ct.hide{display:none}
+#up{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--accent);font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:15}
+#up.show{opacity:1;pointer-events:auto}#up:hover{transform:translateY(-3px)}
+@media (max-width:760px){.stats,.minis,.cg{grid-template-columns:1fr 1fr}.minis,.cg{grid-template-columns:1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></symbol>
+<symbol id="i-tg" viewBox="0 0 24 24"><path d="M21.5 3 2.5 10.5l6 2.2 2.3 6.8 3.2-4.2 5.2 3.9z"/><path d="m8.5 12.7 13-9.7"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+<symbol id="i-gh" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+</svg>
+<div id="bar"></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Saifur Rahman Antor</a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#certs">Certifications</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <button id="theme" type="button" aria-label="Switch light or dark theme">◐</button>
+</div></header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <div class="badge"><i></i>Open to research and collaboration</div>
+      <h1>Md. Saifur Rahman Antor</h1>
+      <p class="role" id="role" aria-live="off"></p>
+      <p class="lead">Applied Mathematics student at the University of Dhaka. I use Python, machine learning and numerical methods to make sense of real data, and I write and teach to make science clear for other students.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <figure class="plot" style="margin:0">
+      <svg viewBox="0 0 400 260" role="img" aria-label="Graph of a damped sine wave">
+        <g class="grid" id="grid"></g>
+        <line class="axis" x1="20" y1="130" x2="390" y2="130"/>
+        <line class="axis" x1="20" y1="15" x2="20" y2="245"/>
+        <path id="curve" pathLength="1" d=""/>
+      </svg>
+      <figcaption><span id="eq">y = e<sup>−x/4</sup> · sin(3x)</span><br>Move your pointer over the graph to change it.</figcaption>
+    </figure>
+  </div>
+
+  <div class="stats">
+  <div><b data-n="150" data-s="+">0</b><span>countries compared in my COVID-19 analysis</span></div>
+  <div><b data-n="98" data-s="%">0</b><span>test accuracy of my best classifier</span></div>
+  <div><b data-n="15" data-s="+">0</b><span>students tutored, SSC to HSC</span></div>
+  <div><b data-n="8">0</b><span>certifications in Python, data and AI</span></div>
+</div>
+
+<section id="about">
+  <h2>About</h2>
+  <div class="about">
+    <div>
+      <p>I’m an undergraduate in Applied Mathematics at the University of Dhaka, building a foundation in mathematical analysis, linear algebra, probability and numerical methods. Alongside coursework I work in Python, C, C++, MATLAB and Mathematica to model problems and test ideas.</p>
+      <p>My projects apply data analysis and supervised machine learning to public datasets, from the global spread of COVID-19 to species classification. I care about the reasoning as much as the result: why a model behaves the way it does, and what the data can and cannot tell us.</p>
+      <p>I also write about mathematics, biology and the philosophy of science for student audiences, and I tutor Mathematics and Physics. Explaining an idea clearly is the best check that I understand it.</p>
+    </div>
+    <ul class="facts">
+      <li><b>Studying</b><span>B.Sc. Applied Mathematics, University of Dhaka (2024 – present)</span></li>
+      <li><b>Based in</b><span>Dhaka, Bangladesh</span></li>
+      <li><b>Focus</b><span>Mathematical modelling, scientific computing, data science, science communication</span></li>
+      <li><b>Tools</b><span>Python, C, C++, MATLAB, Mathematica, SQL, Excel</span></li>
+      <li><b>Languages</b><span>Bengali (native), English (working proficiency)</span></li>
+    </ul>
+  </div>
+  <div class="minis">
+    <div class="mini"><h3>Mathematical modelling</h3><p>Turning real problems into equations and testing them numerically, with a clear view of each model’s limits.</p></div>
+    <div class="mini"><h3>Data and machine learning</h3><p>Cleaning, exploring and modelling data, then checking honestly how well the model holds up.</p></div>
+    <div class="mini"><h3>Science communication</h3><p>Writing and teaching that makes hard ideas accessible without watering them down.</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <article class="card">
+      <div><h3>COVID-19 &amp; World Happiness</h3><span class="date">June 2026 · Global analysis with a Bangladesh deep dive</span></div>
+      <p>Do countries with higher well-being score differently on how fast COVID-19 spread? I merged COVID-19 infection data with World Happiness indicators for 150+ countries and tested for associations with GDP per capita, social support, life expectancy and freedom.</p>
+      <p class="result">Higher GDP per capita, social support and life expectancy showed positive relationships with reported infection rates, possibly because wealthier countries test and report more.</p>
+      <ul class="tags"><li>Python</li><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>Jupyter</li></ul>
+      <details><summary>Approach and lessons</summary>
+        <ul><li>Data cleaning, feature engineering and merging of the two datasets.</li><li>Correlation analysis and regression plots for each indicator.</li><li>Comparison of South Asian countries.</li><li>7-day rolling-average trends and a wave-by-wave analysis for Bangladesh.</li></ul>
+        <p><b>What I learned:</b> reported cases depend on testing and reporting capacity, so a link with national wealth does not by itself show faster real spread.</p>
+      </details>
+      <a href="https://github.com/saifurrahmanantor/covid19-world-happiness-bangladesh-deep-dive" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+    <article class="card">
+      <div><h3>Palmer Penguins Classification</h3><span class="date">June 2026 · Supervised machine learning</span></div>
+      <p>A comparison of k-Nearest Neighbors and Decision Tree classifiers for identifying penguin species (Adelie, Chinstrap and Gentoo) from bill dimensions, flipper length and body mass.</p>
+      <p class="result">The Decision Tree reached almost 98% test accuracy against 82% for k-NN, a practical lesson in decision-boundary flexibility and the bias-variance tradeoff.</p>
+      <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li></ul>
+      <details><summary>Approach and lessons</summary>
+        <ul><li>Train/test split evaluation on the Palmer Penguins dataset.</li><li>Feature analysis across four physical measurements.</li><li>Model comparison through accuracy, confusion matrix and classification report.</li></ul>
+        <p><b>What I learned:</b> model choice alone moved accuracy by about 16 points on the same data and split.</p>
+      </details>
+      <a href="https://github.com/saifurrahmanantor/palmer-penguins-classification" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <ul class="timeline">
+    <li>
+      <div class="meta"><h3>Writer · <a href="https://www.byapon.com" target="_blank" rel="noopener">Byapon</a></h3><span class="date">October 2026 – present</span></div>
+      <ul><li>Write science and mathematics articles that make complex scientific ideas accessible and engaging for a wider student audience.</li><li>Develop article ideas around mathematical concepts, biological sciences, scientific discoveries and interdisciplinary topics.</li><li>Explore connections between mathematics and real-world scientific phenomena through research-based writing.</li></ul>
+      <ul class="tags"><li>Science writing</li><li>Research</li><li>Mathematics</li><li>Biology</li></ul>
+    </li>
+    <li>
+      <div class="meta"><h3>Philosophy and Scientific Content Writer · <a href="https://facebook.com/onuronondu" target="_blank" rel="noopener">Onuronon</a></h3><span class="date">August 2026 – present</span></div>
+      <ul><li>Develop articles on mathematics, philosophy of science, scientific thinking and interdisciplinary topics.</li><li>Explore the philosophical foundations of scientific knowledge, the relationship between science and society, and the limitations of scientific models.</li><li>Contribute to science communication that encourages critical thinking and intellectual curiosity among students.</li></ul>
+      <ul class="tags"><li>Philosophy of science</li><li>Critical thinking</li><li>Science communication</li></ul>
+    </li>
+    <li>
+      <div class="meta"><h3>Mathematics &amp; Physics Tutor · Private instruction</h3><span class="date">2024 – present</span></div>
+      <ul><li>Tutored 15+ students from SSC to HSC level in Mathematics and Physics.</li><li>Developed customised study plans around each student’s academic needs and learning objectives.</li><li>Delivered problem-solving sessions focused on analytical reasoning, examination strategy and conceptual understanding.</li><li>Helped students build structured approaches to solving problems under time constraints.</li></ul>
+      <ul class="tags"><li>Mathematics</li><li>Physics</li><li>Teaching</li><li>Study planning</li></ul>
+    </li>
+  </ul>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" type="button" role="tab" aria-selected="true" data-t="0">Programming</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-t="1">Mathematics</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-t="2">Data analysis</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-t="3">Machine learning</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-t="4">Communication</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-t="5">Research</button>
+  </div>
+  <div class="sp on"><p>Python for data analysis, machine learning and scientific computing, plus compiled and numerical languages for mathematical problem solving and simulation.</p><ul class="tags"><li>Python</li><li>C</li><li>C++</li><li>Fortran</li><li>MATLAB</li><li>Mathematica</li></ul></div>
+  <div class="sp"><p>A strong academic foundation in applied mathematics, used for statistical modelling and rigorous problem solving.</p><ul class="tags"><li>Applied mathematics</li><li>Probability</li><li>Linear algebra</li><li>Calculus</li><li>Numerical methods</li><li>Statistical modelling</li></ul></div>
+  <div class="sp"><p>Exploratory data analysis, pattern finding and communicating insights through clear visualizations.</p><ul class="tags"><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li><li>Excel</li><li>SQL</li></ul></div>
+  <div class="sp"><p>Foundations of supervised learning: building classifiers, evaluating them and understanding their trade-offs.</p><ul class="tags"><li>scikit-learn</li><li>Classification</li><li>Decision trees</li><li>k-NN</li><li>Model evaluation</li></ul></div>
+  <div class="sp"><p>Developed through tutoring, debate, collaboration, public speaking and writing for student audiences.</p><ul class="tags"><li>Science writing</li><li>Tutoring</li><li>Debate</li><li>Public speaking</li><li>Teamwork</li><li>Leadership</li></ul></div>
+  <div class="sp"><p>A systematic approach to complex problems: interpret information, investigate and draw evidence-based conclusions.</p><ul class="tags"><li>Critical thinking</li><li>Analytical reasoning</li><li>Problem solving</li><li>Statistical analysis</li><li>Research</li></ul></div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <ul class="timeline">
+    <li><div class="meta"><h3>University of Dhaka</h3><span class="date">September 2024 – present</span></div>Bachelor of Science in Applied Mathematics. Coursework in applied mathematics, probability, linear algebra, calculus, numerical methods and statistical modelling.</li>
+    <li><div class="meta"><h3>Government Goalanda Kamrul Islam College</h3><span class="date">March 2021 – November 2023</span></div>Higher Secondary Certificate (HSC), Science · GPA 5.00</li>
+    <li><div class="meta"><h3>Goalanda Nazir Uddin Pilot Government High School</h3><span class="date">January 2019 – November 2021</span></div>Secondary School Certificate (SSC), Science · GPA 4.89</li>
+  </ul>
+</section>
+
+<section id="certs">
+  <h2>Certifications</h2>
+  <div class="tabs" id="cf">
+    <button class="tab" type="button" aria-selected="true" data-f="all">All (8)</button>
+    <button class="tab" type="button" aria-selected="false" data-f="IBM">IBM</button>
+    <button class="tab" type="button" aria-selected="false" data-f="other">Other</button>
+  </div>
+  <div class="cg">
+    <div class="ct" data-g="IBM"><div><b>Python for Data Science, AI &amp; Development</b><span>IBM</span></div><time>May 2026</time></div>
+    <div class="ct" data-g="IBM"><div><b>Data Analysis with Python: From Raw Data to Insights</b><span>IBM</span></div><time>June 2026</time></div>
+    <div class="ct" data-g="IBM"><div><b>Python Project for Data Science</b><span>IBM</span></div><time>May 2026</time></div>
+    <div class="ct" data-g="other"><div><b>Data Science Math Skills</b><span>Duke University</span></div><time>May 2026</time></div>
+    <div class="ct" data-g="other"><div><b>Artificial Intelligence (AI) for Social Impact</b><span>ADB Institute</span></div><time>May 2026</time></div>
+    <div class="ct" data-g="other"><div><b>Summer School ’26: Python and Machine Learning for Research</b><span>Dr. Muhammad Shahidullah Hall Union, University of Dhaka</span></div><time>May 2026</time></div>
+    <div class="ct" data-g="other"><div><b>COVID19 Data Analysis Using Python</b><span>Coursera</span></div><time>June 2026</time></div>
+    <div class="ct" data-g="other"><div><b>Data Analytics Job Simulation</b><span>Deloitte</span></div><time>August 2026</time></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>I’m open to research opportunities, data projects, collaborations and science writing. Message me on any of these and I’ll reply as soon as I can.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:mdsaifurrahman-2023816576@amath.du.ac.bd"><svg class="ic"><use href="#i-mail"/></svg>Email</a>
+      <a class="btn" href="https://wa.me/8801927460217" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="btn" href="https://t.me/+8801927460217" target="_blank" rel="noopener"><svg class="ic"><use href="#i-tg"/></svg>Telegram</a>
+      <a class="btn" href="https://www.facebook.com/profile.php?id=61561165215782" target="_blank" rel="noopener"><svg class="ic"><use href="#i-fb"/></svg>Facebook</a>
+      <a class="btn" href="https://github.com/saifurrahmanantor" target="_blank" rel="noopener"><svg class="ic"><use href="#i-gh"/></svg>GitHub</a>
+    </div>
+  </section>
+</main>
+<button id="up" type="button" aria-label="Back to top">↑</button>
+<footer><div class="wrap">© 2026 Md. Saifur Rahman Antor · Dhaka, Bangladesh</div></footer>
+
+<script>
+(function(){
+  var g=document.getElementById('grid'),h='';
+  for(var x=20;x<=380;x+=40)h+='<line x1="'+x+'" y1="15" x2="'+x+'" y2="245"/>';
+  for(var y=15;y<=245;y+=23)h+='<line x1="20" y1="'+y+'" x2="390" y2="'+y+'"/>';
+  g.innerHTML=h;
+  var d='';
+  for(var i=0;i<=300;i++){
+    var t=i/300*(4*Math.PI);
+    var v=Math.exp(-t/4)*Math.sin(3*t);
+    d+=(i?'L':'M')+(20+i/300*370).toFixed(1)+' '+(130-v*105).toFixed(1);
+  }
+  document.getElementById('curve').setAttribute('d',d);
+})();
+</script>
+<script>
+(function(){
+var $=function(q){return document.querySelector(q)},$$=function(q){return [].slice.call(document.querySelectorAll(q))};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+/* theme */
+$('#theme').onclick=function(){var t=root.getAttribute('data-theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.setAttribute('data-theme',d?'light':'dark')};
+/* typing roles */
+var R=['Applied Mathematics Student','Data Analysis with Python','Machine Learning Enthusiast','Science & Philosophy Writer','Mathematics & Physics Tutor'],ri=0,ci=0,del=false,rl=$('#role');
+(function type(){var w=R[ri];if(rm){rl.textContent=w;return}
+ci+=del?-1:1;rl.textContent=w.slice(0,ci);var t=del?35:75;
+if(!del&&ci===w.length){del=true;t=1500}else if(del&&ci===0){del=false;ri=(ri+1)%R.length;t=350}
+setTimeout(type,t)})();
+/* progress bar + active nav */
+var links=$$('.nav li a'),targets=links.map(function(a){return $(a.getAttribute('href'))});
+function spy(){var h=root.scrollHeight-innerHeight;$('#bar').style.width=(h>0?scrollY/h*100:0)+'%';
+var cur=-1;targets.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});
+if(innerHeight+scrollY>=root.scrollHeight-4)cur=targets.length-1;
+links.forEach(function(a,i){a.classList.toggle('on',i===cur)})}
+addEventListener('scroll',spy,{passive:true});spy();
+/* scroll reveal */
+var items=$$('section h2, .about > *, .card, .timeline > li, .tags, .contact p, .contact .btns');
+items.forEach(function(e,i){e.classList.add('rv')});
+$$('.projects').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.transitionDelay=(i*.12)+'s'})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+items.forEach(function(e){io.observe(e)});
+/* interactive graph */
+var c=$('#curve'),plot=$('.plot'),eq=$('#eq'),A=1,k=3,tA=1,tk=3,ph=0,run=false;
+function path(){var d='';for(var i=0;i<=300;i++){var t=i/300*4*Math.PI,v=A*Math.exp(-t/4)*Math.sin(k*t-ph);d+=(i?'L':'M')+(20+i/300*370).toFixed(1)+' '+(130-v*105).toFixed(1)}c.setAttribute('d',d)}
+function loop(){A+=(tA-A)*.08;k+=(tk-k)*.08;ph+=.03;path();eq.innerHTML='y = '+A.toFixed(1)+' · e<sup>−x/4</sup> · sin('+k.toFixed(1)+'x)';requestAnimationFrame(loop)}
+c.addEventListener('animationend',function(){if(!rm&&!run){run=true;loop()}});
+plot.addEventListener('pointermove',function(e){var r=plot.getBoundingClientRect();tk=1.5+((e.clientX-r.left)/r.width)*6;tA=.35+(1-(e.clientY-r.top)/r.height)*.75});
+plot.addEventListener('pointerleave',function(){tA=1;tk=3});
+})();
+</script>
+<script>
+(function(){
+var $=function(q){return document.querySelector(q)},$$=function(q){return [].slice.call(document.querySelectorAll(q))};
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function count(el){var n=+el.dataset.n,s=el.dataset.s||'';if(rm){el.textContent=n+s;return}
+var st=null;(function f(ts){st=st||ts;var p=Math.min((ts-st)/1500,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)})(performance.now())}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}})},{threshold:.15});
+$$('.stats,.mini,.ct,.tabs,.sp.on,details').forEach(function(e,i){e.classList.add('rv');io.observe(e)});
+$$('.minis,.cg').forEach(function(g){[].forEach.call(g.children,function(c,i){c.style.transitionDelay=(i*.08)+'s'})});
+/* skills tabs */
+var tabs=$$('.tabs [data-t]'),panes=$$('.sp');
+tabs.forEach(function(b){b.onclick=function(){var i=+b.dataset.t;tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});panes.forEach(function(p,j){p.classList.toggle('on',j===i);if(j===i){p.classList.add('rv','in')}})}});
+/* certification filter */
+var fb=$$('#cf [data-f]');
+fb.forEach(function(b){b.onclick=function(){fb.forEach(function(x){x.setAttribute('aria-selected',x===b)});$$('.ct').forEach(function(c){c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.g!==b.dataset.f)})}});
+/* back to top */
+var up=$('#up');addEventListener('scroll',function(){up.classList.toggle('show',scrollY>700)},{passive:true});
+up.onclick=function(){scrollTo({top:0,behavior:rm?'auto':'smooth'})};
+})();
+</script>
+</body>
+</html>
