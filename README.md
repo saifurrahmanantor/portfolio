@@ -1,4 +1,4 @@
-# Md. Saifur Rahman Antor — Portfolio
+# Md. Saifur Rahman Antor
 
 Personal portfolio of **Md. Saifur Rahman Antor**, Applied Mathematics undergraduate at the University of Dhaka, working on mathematical modelling, data analysis, machine learning and science communication.
 
